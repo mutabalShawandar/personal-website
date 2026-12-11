@@ -1,0 +1,133 @@
+---
+import { site } from '../i18n/site';
+import { t, legalPaths, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const { accessKey } = site.contactForm;
+// Only send directly once a key exists; otherwise fall back to the visitor's email app.
+const endpoint = accessKey ? site.contactForm.endpoint : '';
+
+const field =
+  'mt-2 block w-full rounded-lg border border-current/20 bg-transparent px-3.5 py-2.5 text-base placeholder:opacity-40 focus:outline-none focus:border-current/70 transition-colors';
+const topics = ['project', 'web', 'oss', 'other'] as const;
+---
+
+<form
+  id="contact-form"
+  class="grid gap-5"
+  novalidate
+  data-endpoint={endpoint}
+  data-key={accessKey}
+  data-to={site.email}
+  data-msg-sending={tr('form.sending')}
+  data-msg-success={tr('form.success')}
+  data-msg-mailto={tr('form.mailto')}
+  data-msg-error={`${tr('form.error')} ${site.email}.`}
+>
+  <div class="grid sm:grid-cols-2 gap-5">
+    <label class="block text-sm">
+      <span class="opacity-75">{tr('form.name')}</span>
+      <input name="name" type="text" autocomplete="name" required maxlength="120" class={field} />
+    </label>
+    <label class="block text-sm">
+      <span class="opacity-75">{tr('form.email')}</span>
+      <input name="email" type="email" autocomplete="email" required maxlength="200" class={field} />
+    </label>
+  </div>
+  <div class="grid sm:grid-cols-2 gap-5">
+    <label class="block text-sm">
+      <span class="opacity-75">{tr('form.company')}</span>
+      <input name="company" type="text" autocomplete="organization" maxlength="160" class={field} />
+    </label>
+    <label class="block text-sm">
+      <span class="opacity-75">{tr('form.topic')}</span>
+      <select name="topic" class={`${field} appearance-none`}>
+        {topics.map((k) => <option value={tr(`form.topic.${k}`)} class="text-ink">{tr(`form.topic.${k}`)}</option>)}
+      </select>
+    </label>
+  </div>
+  <label class="block text-sm">
+    <span class="opacity-75">{tr('form.message')}</span>
+    <textarea name="message" rows="5" required minlength="10" maxlength="5000" class={`${field} resize-y`}></textarea>
+  </label>
+
+  <!-- honeypot: humans never see or fill this -->
+  <div class="hidden" aria-hidden="true">
+    <label>Website <input name="botcheck" type="text" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <label class="flex gap-3 items-start text-sm opacity-80">
+    <input name="consent" type="checkbox" required class="mt-0.5 size-4 shrink-0 accent-current" />
+    <span>{tr('form.consent')} <a href={legalPaths[lang].privacy} class="underline underline-offset-4">{tr('form.consentLink')}</a>.</span>
+  </label>
+
+  <div class="flex flex-wrap items-center gap-5">
+    <button
+      type="submit"
+      class="inline-flex items-center rounded-full bg-paper text-ink dark:bg-ink dark:text-paper px-6 py-3 text-sm font-medium hover:opacity-85 disabled:opacity-50 transition-opacity"
+    >
+      {tr('form.submit')}
+    </button>
+    <p id="form-status" role="status" aria-live="polite" class="text-sm opacity-90"></p>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!status) return;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const d = form.dataset;
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (data.botcheck) return; // bot
+
+    const subject = `[${data.topic}] ${data.name}${data.company ? ` (${data.company})` : ''}`;
+
+    // No form service configured yet: hand over to the visitor's email app.
+    if (!d.endpoint) {
+      const body = `${data.message}\n\n— ${data.name}${data.company ? `, ${data.company}` : ''}\n${data.email}`;
+      location.href = `mailto:${d.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = d.msgMailto ?? '';
+      return;
+    }
+
+    const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    button.disabled = true;
+    status.textContent = d.msgSending ?? '';
+    try {
+      const res = await fetch(d.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...(d.key ? { access_key: d.key } : {}),
+          subject,
+          from_name: data.name,
+          name: data.name,
+          email: data.email,
+          company: data.company,
+          topic: data.topic,
+          message: data.message,
+          botcheck: '',
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error(String(res.status));
+      form.reset();
+      status.textContent = d.msgSuccess ?? '';
+    } catch {
+      status.textContent = d.msgError ?? '';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

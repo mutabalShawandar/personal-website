@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import atWork from '../assets/at-work.png';
+import { site } from '../i18n/site';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+---
+
+<section class="mx-auto max-w-5xl px-5 sm:px-8 pt-14 sm:pt-20 pb-16 sm:pb-24">
+  <div class="grid md:grid-cols-[1.15fr_1fr] gap-10 md:gap-14 items-center">
+    <div>
+      <p class="label">{tr('hero.kicker')}</p>
+      <h1 class="mt-5 text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-balance">{tr('hero.title')}</h1>
+      <p class="mt-6 text-lg leading-relaxed text-neutral-600 dark:text-neutral-400 text-pretty">{tr('hero.lead')}</p>
+      <p class="mt-6 inline-flex items-center gap-2 text-sm">
+        <span class="relative flex size-2">
+          <span class="absolute inline-flex size-full rounded-full bg-emerald-500 opacity-60 animate-ping"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
+        </span>
+        <span class="text-neutral-500">{tr('hero.now')}:</span>
+        <span>AI Engineer / Full-Stack Developer {tr('hero.at')} <a href={site.employer.url} class="underline decoration-neutral-300 dark:decoration-neutral-700 underline-offset-4 hover:decoration-current">{site.employer.name}</a></span>
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="#contact" class="inline-flex items-center rounded-full bg-ink text-paper dark:bg-paper dark:text-ink px-5 py-2.5 text-sm font-medium hover:opacity-85 transition-opacity">{tr('hero.cta')}</a>
+        <a href="#case-studies" class="inline-flex items-center rounded-full border hairline px-5 py-2.5 text-sm font-medium hover:border-ink dark:hover:border-paper transition-colors">{tr('hero.cases')} →</a>
+      </div>
+    </div>
+    <figure class="relative">
+      <Image
+        src={atWork}
+        alt={tr('hero.alt')}
+        widths={[400, 585]}
+        sizes="(min-width: 768px) 440px, 100vw"
+        class="w-full aspect-[4/3] object-cover object-[70%_center] rounded-2xl grayscale-[15%]"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  </div>
+</section>

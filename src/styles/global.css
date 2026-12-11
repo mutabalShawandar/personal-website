@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-ink: #0a0a0a;
+  --color-paper: #fafaf9;
+  --color-accent: #2f5bff;
+}
+
+@layer base {
+  html {
+    @apply bg-paper text-ink antialiased scroll-smooth;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  html.dark {
+    @apply bg-ink text-paper;
+  }
+  ::selection {
+    @apply bg-ink text-paper;
+  }
+  html.dark ::selection {
+    @apply bg-paper text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent rounded-sm;
+  }
+}
+
+@utility label {
+  @apply font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400;
+}
+
+@utility hairline {
+  @apply border-neutral-200 dark:border-neutral-800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

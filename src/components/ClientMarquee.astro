@@ -1,0 +1,83 @@
+---
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+
+// Clients served through Black on White. Logos in public/clients/ (served locally).
+// A client without `logo` is shown as a text wordmark until a logo file is added.
+const clients: { name: string; url: string; logo?: string; tile?: boolean }[] = [
+  { name: 'Winkels Servicegesellschaft', url: 'https://winkels-gmbh.de/', logo: '/clients/winkels.png' },
+  { name: 'Piasten', url: 'https://piasten.de/', logo: '/clients/piasten.png' },
+  // transparent logo: shown on a white tile so it matches the others in light and dark mode
+  { name: 'Treets', url: 'https://treets.eu/', logo: '/clients/treets.svg', tile: true },
+  { name: 'Semper idem Underberg', url: 'https://semper-idem-underberg.com/', logo: '/clients/underberg.png' },
+];
+// Repeat so one copy is wider than the screen, then render twice for a seamless loop.
+const row = [...clients, ...clients, ...clients];
+---
+
+<section aria-label={tr('clients.label')} class="border-t hairline py-10">
+  <p class="label text-center px-5">{tr('clients.label')}</p>
+  <div class="marquee mt-7 overflow-hidden">
+    <div class="marquee-track flex w-max">
+      {
+        [0, 1].map((copy) => (
+          <ul class="flex shrink-0 items-center gap-12 pr-12" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {row.map((c, i) => (
+              <li class="shrink-0" aria-hidden={i >= clients.length ? 'true' : undefined}>
+                <a href={c.url} tabindex={copy === 1 || i >= clients.length ? -1 : undefined} title={c.name} class="block grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition">
+                  {c.logo ? (
+                    <img src={c.logo} alt={c.name} loading="lazy" class:list={['h-12 w-auto rounded-md', c.tile && 'bg-white ring-1 ring-neutral-200 dark:ring-0']} />
+                  ) : (
+                    <span class="flex h-12 items-center rounded-md bg-neutral-800 px-5 text-xl font-extrabold italic tracking-tight text-white">{c.name}</span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee {
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee-track {
+    animation: marquee 40s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* No motion wanted: one static, centred row of each client. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      mask-image: none;
+    }
+    .marquee-track {
+      width: auto;
+      justify-content: center;
+    }
+    .marquee-track > ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 1.25rem;
+      padding: 0 1.25rem;
+    }
+    .marquee-track > ul[aria-hidden],
+    .marquee-track li[aria-hidden] {
+      display: none;
+    }
+  }
+</style>

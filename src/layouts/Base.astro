@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getImage } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import { site } from '../i18n/site';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** path of this page in each language, e.g. { de: '/de/', en: '/en/' } */
+  alternates: Record<Lang, string>;
+  noindex?: boolean;
+}
+
+const { lang, alternates, noindex = false } = Astro.props;
+const tr = t(lang);
+const title = Astro.props.title ?? tr('meta.title');
+const description = Astro.props.description ?? tr('meta.description');
+const canonical = new URL(alternates[lang], Astro.site);
+const og = await getImage({ src: avatar, width: 460, format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: 'AI Engineer / Full-Stack Developer',
+  url: new URL(`/${lang}/`, Astro.site).href,
+  image: ogUrl.href,
+  worksFor: { '@type': 'Organization', name: site.employer.name, url: site.employer.url },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universität Duisburg-Essen' },
+  sameAs: [site.github, site.linkedin, site.huggingface].filter(Boolean),
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {Object.entries(alternates).map(([l, p]) => <link rel="alternate" hreflang={l} href={new URL(p, Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.de, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline>
+      (() => {
+        const s = localStorage.getItem('theme');
+        const dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-ink text-paper px-3 py-2 rounded"
+      >{lang === 'de' ? 'Zum Inhalt' : 'Skip to content'}</a
+    >
+    <Header lang={lang} alternates={alternates} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,63 @@
+---
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const de = lang === 'de';
+
+const projects = [
+  {
+    name: 'Vibe Review',
+    status: 'alpha',
+    repo: 'https://github.com/mutabalShawandar/vibe-review',
+    text: de
+      ? 'VS-Code-Erweiterung, die neben einem Coding-Agenten läuft und KI-geschriebenen Code als Live-Abhängigkeitsdiagramm zeigt – mit Lesereihenfolge, damit man weiß, wo das Review beginnt.'
+      : 'A VS Code extension that runs next to a coding agent and shows AI-written code as a live dependency diagram – with a reading order, so you always know where to start reviewing.',
+    stack: ['TypeScript', 'VS Code API', 'Webview'],
+  },
+  {
+    name: 'WG Swiper',
+    status: de ? 'in Entwicklung' : 'in development',
+    repo: 'https://github.com/mutabalShawandar/wg-swiper',
+    text: de
+      ? '„Such, mit wem du wohnen willst – nicht nur eine Wohnung.“ WG-Suche per Swipe: Lebensstil-Profile, Kompatibilitätswert, Chat erst nach gegenseitigem Match. iOS und Android, Deutsch und Englisch.'
+      : '“Search who you’d like to live with, not just an apartment.” Flatmate matching by swiping: lifestyle profiles, compatibility score, chat only after a mutual match. iOS and Android, German and English.',
+    stack: ['Expo', 'React Native', 'Supabase', 'Row-Level Security'],
+  },
+];
+---
+
+<section id="open-source" class="border-t hairline scroll-mt-16">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8 py-20">
+    <p class="label">{tr('collab.kicker')}</p>
+    <h2 class="mt-4 text-3xl font-semibold tracking-tight">{tr('collab.title')}</h2>
+    <p class="mt-4 max-w-2xl text-neutral-600 dark:text-neutral-400 leading-relaxed">{tr('collab.lead')}</p>
+    <div class="mt-12 grid md:grid-cols-2 gap-5">
+      {
+        projects.map((p) => (
+          <article class="rounded-2xl border hairline p-7 flex flex-col">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-xl font-semibold tracking-tight">{p.name}</h3>
+              <span class="font-mono text-[11px] uppercase tracking-widest rounded-full border border-dashed border-neutral-400 dark:border-neutral-600 px-2.5 py-0.5 text-neutral-600 dark:text-neutral-400">
+                {p.status}
+              </span>
+            </div>
+            <p class="mt-4 leading-relaxed text-neutral-600 dark:text-neutral-400 text-pretty">{p.text}</p>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {p.stack.map((s) => (
+                <li class="font-mono text-xs rounded bg-neutral-100 dark:bg-neutral-900 px-2 py-1">{s}</li>
+              ))}
+            </ul>
+            <div class="mt-auto pt-6 flex gap-5 text-sm font-medium">
+              <a href={p.repo} class="underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 hover:decoration-current">{tr('collab.code')} ↗</a>
+              <a href={`${p.repo}/issues`} class="underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 hover:decoration-current">{tr('collab.join')} ↗</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

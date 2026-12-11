@@ -1,0 +1,46 @@
+---
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+
+// Same stack as the GitHub profile README (github.com/mutabalShawandar). Icons in public/stack/, served locally.
+const stack = [
+  ['python', 'Python'],
+  ['ts', 'TypeScript'],
+  ['pytorch', 'PyTorch'],
+  ['huggingface', 'Hugging Face'],
+  ['langchain', 'LangChain'],
+  ['react', 'React'],
+  ['nextjs', 'Next.js'],
+  ['fastapi', 'FastAPI'],
+  ['nestjs', 'NestJS'],
+  ['nodejs', 'Node.js'],
+  ['postgres', 'PostgreSQL'],
+  ['docker', 'Docker'],
+  ['js', 'JavaScript'],
+  ['php', 'PHP'],
+  ['wordpress', 'WordPress'],
+  ['git', 'Git'],
+  ['vscode', 'VS Code'],
+];
+---
+
+<section id="stack" aria-labelledby="stack-title" class="border-t hairline scroll-mt-16">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8 py-16">
+    <p id="stack-title" class="label">{tr('stack.label')}</p>
+    <ul class="mt-8 grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-9 gap-x-4 gap-y-7">
+      {
+        stack.map(([icon, name]) => (
+          <li class="group flex flex-col items-center gap-2 text-center">
+            <img src={`/stack/${icon}.svg`} alt="" width="44" height="44" loading="lazy" class="size-11 grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition" />
+            <span class="font-mono text-[11px] text-neutral-500 group-hover:text-ink dark:group-hover:text-paper transition-colors">{name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

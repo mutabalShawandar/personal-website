@@ -1,0 +1,23 @@
+---
+// Static root: send visitors to /en/ if their browser prefers English, otherwise /de/.
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Omar Trabulsi</title>
+    <link rel="canonical" href={new URL('/de/', Astro.site)} />
+    <link rel="alternate" hreflang="de" href={new URL('/de/', Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)} />
+    <script is:inline>
+      const en = (navigator.languages || [navigator.language]).find((l) => /^(de|en)/i.test(l));
+      location.replace(en && /^en/i.test(en) ? '/en/' : '/de/');
+    </script>
+    <meta http-equiv="refresh" content="2;url=/de/" />
+  </head>
+  <body style="font-family:system-ui;padding:2rem">
+    <a href="/de/">Deutsch</a> · <a href="/en/">English</a>
+  </body>
+</html>

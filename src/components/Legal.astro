@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../i18n/site';
+import { legalPaths, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  kind: 'legal' | 'privacy';
+}
+const { lang, kind } = Astro.props;
+const de = lang === 'de';
+const title =
+  kind === 'legal' ? (de ? 'Impressum' : 'Legal notice') : de ? 'Datenschutzerklärung' : 'Privacy policy';
+const alternates = { de: legalPaths.de[kind], en: legalPaths.en[kind] };
+const L = site.legal;
+const CF = { ...site.contactForm, endpoint: site.contactForm.accessKey ? site.contactForm.endpoint : '' };
+---
+
+<Base lang={lang} title={`${title} · ${site.name}`} alternates={alternates} noindex>
+  <article class="mx-auto max-w-3xl px-5 sm:px-8 pt-14 pb-24 prose prose-neutral dark:prose-invert prose-headings:tracking-tight">
+    <h1>{title}</h1>
+    {
+      kind === 'legal' ? (
+        <>
+          <h2>{de ? 'Angaben gemäß § 5 DDG' : 'Information pursuant to § 5 DDG (German Digital Services Act)'}</h2>
+          <p>
+            {site.name}
+            <br />
+            {L.street}
+            <br />
+            {L.city}
+            <br />
+            {de ? 'Deutschland' : 'Germany'}
+          </p>
+          <h2>{de ? 'Kontakt' : 'Contact'}</h2>
+          <p>
+            {de ? 'E-Mail' : 'Email'}: <a href={`mailto:${site.email}`}>{site.email}</a>
+            {L.phone && (
+              <>
+                <br />
+                {de ? 'Telefon' : 'Phone'}: {L.phone}
+              </>
+            )}
+          </p>
+          <h2>{de ? 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV' : 'Responsible for content under § 18 (2) MStV'}</h2>
+          <p>
+            {site.name}, {de ? 'Anschrift wie oben' : 'address as above'}
+          </p>
+          {!de && <p><em>This English version is a courtesy translation; the German Impressum is legally binding.</em></p>}
+        </>
+      ) : de ? (
+        <>
+          <h2>Verantwortlicher</h2>
+          <p>
+            {site.name}, {L.street}, {L.city}. E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          <h2>Hosting und Server-Logfiles</h2>
+          <p>
+            Beim Aufruf dieser Website verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite,
+            Browser), um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Anbieter: {site.hosting}. Dabei können Daten in die USA übermittelt werden; der Anbieter
+            stützt dies auf das EU-US Data Privacy Framework bzw. die Standardvertragsklauseln der EU-Kommission.
+          </p>
+          <h2>Keine Cookies, kein Tracking</h2>
+          <p>
+            Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriftarten werden lokal ausgeliefert. Ihre Wahl
+            zwischen hellem und dunklem Design wird ausschließlich im lokalen Speicher Ihres Browsers abgelegt und nicht übertragen.
+          </p>
+          <h2>Kontaktformular und E-Mail</h2>
+          <p>
+            Wenn Sie mir über das Kontaktformular oder per E-Mail schreiben, verarbeite ich Ihre Angaben (Name, E-Mail-Adresse, optional
+            Unternehmen, Thema und Nachricht), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO),
+            die Sie jederzeit per E-Mail widerrufen können, bzw. bei Anfragen zu einer möglichen Zusammenarbeit Art. 6 Abs. 1 lit. b DSGVO.
+            Die Daten werden gelöscht, sobald sie dafür nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.
+          </p>
+          {
+            CF.endpoint ? (
+              <p>
+                Die Formulardaten werden über den Dienst {CF.processor || '[TODO Formular-Dienst]'} an mich weitergeleitet, der sie in meinem Auftrag
+                verarbeitet und per E-Mail an mich zustellt. Dabei können Daten außerhalb der EU verarbeitet werden.
+              </p>
+            ) : (
+              <p>Das Formular selbst überträgt keine Daten: Es öffnet Ihr E-Mail-Programm mit der vorbereiteten Nachricht, die Sie dort absenden.</p>
+            )
+          }
+          <h2>Externe Links</h2>
+          <p>
+            Links zu GitHub, Hugging Face, LinkedIn oder Black on White führen auf Seiten anderer Anbieter; dort gelten deren Datenschutzbestimmungen.
+          </p>
+          <h2>Ihre Rechte</h2>
+          <p>
+            Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch
+            (Art. 15–21 DSGVO) sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde, z. B. der LDI NRW.
+          </p>
+        </>
+      ) : (
+        <>
+          <p><em>This English version is a courtesy translation; the German Datenschutzerklärung is legally binding.</em></p>
+          <h2>Controller</h2>
+          <p>
+            {site.name}, {L.street}, {L.city}, Germany. Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          <h2>Hosting and server logs</h2>
+          <p>
+            When you visit this site, the hosting provider processes technically necessary data (e.g. IP address, time, requested page, browser) to
+            deliver the site and protect it from abuse. Legal basis: Art. 6(1)(f) GDPR. Provider: {site.hosting}. Data may be transferred to the USA; the provider relies on the EU-US Data
+            Privacy Framework or the European Commission’s standard contractual clauses.
+          </p>
+          <h2>No cookies, no tracking</h2>
+          <p>
+            This site sets no cookies and uses no analytics or tracking services. Fonts are served locally. Your light/dark theme choice is stored
+            only in your browser’s local storage and is never transmitted.
+          </p>
+          <h2>Contact form and email</h2>
+          <p>
+            If you write to me via the contact form or by email, I process your details (name, email address, optionally company, topic and message)
+            to answer your enquiry. The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time by email, or Art. 6(1)(b)
+            GDPR for enquiries about working together. The data is deleted once it is no longer needed, unless statutory retention periods apply.
+          </p>
+          {
+            CF.endpoint ? (
+              <p>Form submissions are forwarded to me via {CF.processor || '[TODO form service]'}, which processes them on my behalf and delivers them to me by email. Data may be processed outside the EU.</p>
+            ) : (
+              <p>The form itself transmits no data: it opens your email app with the message prepared, and you send it from there.</p>
+            )
+          }
+          <h2>External links</h2>
+          <p>Links to GitHub, Hugging Face, LinkedIn or Black on White lead to other providers’ sites, whose privacy policies apply.</p>
+          <h2>Your rights</h2>
+          <p>
+            You have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR), and
+            the right to lodge a complaint with a supervisory authority, e.g. the LDI NRW.
+          </p>
+        </>
+      )
+    }
+  </article>
+</Base>

@@ -1,0 +1,50 @@
+---
+import { site } from '../i18n/site';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const de = lang === 'de';
+
+// Based on https://b-o-w.de/ki-loesungen/
+const items = de
+  ? [
+      ['Eigene RAG-Systeme', 'Firmenwissen in Alltagssprache durchsuchen – Antworten nur aus freigegebenen Quellen, mit Quellenhinweis.'],
+      ['KI-Chatbots', 'Für Website und Kundenservice: beantworten häufige Fragen aus dem Firmenwissen und übergeben bei Bedarf an einen Menschen.'],
+      ['Claude im Unternehmen', 'Anbindung an Website, CRM, Dokumentenablage und Microsoft 365 über MCP – mit minimalen Rechten, Rollen und menschlicher Freigabe.'],
+      ['KI-Agenten', 'Für Akquise, Vertrieb und Verwaltung: Recherche, Ausschreibungen finden, CRM-Einträge – in klar festgelegten Grenzen.'],
+      ['Web-Apps & Betrieb', 'Schulungs- und Befragungsplattformen, Websites, CI/CD und Deployments auf eigenen Servern.'],
+    ]
+  : [
+      ['Own RAG systems', 'Search company knowledge in plain language – answers only from approved sources, with citations.'],
+      ['AI chatbots', 'For websites and customer service: answer common questions from company knowledge and hand over to a human when needed.'],
+      ['Claude in the company', 'Connecting Claude to website, CRM, document storage and Microsoft 365 via MCP – least-privilege access, roles and human approval.'],
+      ['AI agents', 'For sales and admin: research, finding tenders, CRM entries – within clearly defined limits.'],
+      ['Web apps & operations', 'Training and survey platforms, websites, CI/CD and deployments on own servers.'],
+    ];
+---
+
+<section id="now" class="border-t hairline scroll-mt-16">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8 py-20 grid md:grid-cols-[1fr_1.4fr] gap-12">
+    <div>
+      <p class="label">{tr('now.kicker')}</p>
+      <h2 class="mt-4 text-3xl font-semibold tracking-tight text-balance">{tr('now.title')}</h2>
+      <p class="mt-5 leading-relaxed text-neutral-600 dark:text-neutral-400">{tr('now.lead')}</p>
+      <a href={site.employer.aiUrl} class="mt-6 inline-block text-sm font-medium underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 hover:decoration-current">{tr('now.link')} ↗</a>
+      <p class="mt-10 text-sm leading-relaxed text-neutral-500">{tr('now.study')}</p>
+    </div>
+    <ul class="divide-y hairline border-y hairline">
+      {
+        items.map(([title, text]) => (
+          <li class="py-5 grid sm:grid-cols-[11rem_1fr] gap-1 sm:gap-6">
+            <span class="font-medium">{title}</span>
+            <span class="text-neutral-600 dark:text-neutral-400 leading-relaxed">{text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

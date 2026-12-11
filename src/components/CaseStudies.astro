@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const cases = (await getCollection('caseStudies', (c) => c.data.lang === lang)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="case-studies" class="border-t hairline scroll-mt-16">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8 py-20">
+    <p class="label">{tr('cases.kicker')}</p>
+    <h2 class="mt-4 text-3xl font-semibold tracking-tight">{tr('cases.title')}</h2>
+    <ol class="mt-12 divide-y hairline border-y hairline">
+      {
+        cases.map((c, i) => (
+          <li>
+            <a href={`/${lang}/case-studies/${c.data.key}/`} class="group grid md:grid-cols-[3rem_1fr_auto] gap-x-6 gap-y-3 py-9">
+              <span class="font-mono text-sm text-neutral-400">0{i + 1}</span>
+              <div>
+                <p class="label">{c.data.kicker}</p>
+                <h3 class="mt-2 text-2xl font-semibold tracking-tight group-hover:underline underline-offset-[6px] decoration-1">{c.data.title}</h3>
+                <p class="mt-3 max-w-2xl leading-relaxed text-neutral-600 dark:text-neutral-400 text-pretty">{c.data.summary}</p>
+                <dl class="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+                  {c.data.facts.map((f) => (
+                    <div>
+                      <dt class="sr-only">{f.label}</dt>
+                      <dd class="text-xl font-semibold tracking-tight">{f.value}</dd>
+                      <dd class="text-xs text-neutral-500 mt-0.5">{f.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <span class="hidden md:block self-start font-mono text-xs text-neutral-500 group-hover:text-ink dark:group-hover:text-paper transition-colors pt-1">
+                {tr('cases.read')} →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

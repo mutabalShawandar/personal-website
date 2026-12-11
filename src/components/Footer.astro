@@ -1,0 +1,22 @@
+---
+import { site } from '../i18n/site';
+import { t, legalPaths, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+---
+
+<footer class="border-t hairline">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8 py-8 flex flex-col sm:flex-row gap-4 sm:items-center justify-between text-sm text-neutral-500">
+    <p>© {new Date().getFullYear()} {site.name}</p>
+    <nav class="flex gap-5">
+      <a href={site.github} class="hover:text-ink dark:hover:text-paper">GitHub</a>
+      {site.linkedin && <a href={site.linkedin} class="hover:text-ink dark:hover:text-paper">LinkedIn</a>}
+      <a href={legalPaths[lang].legal} class="hover:text-ink dark:hover:text-paper">{tr('footer.legal')}</a>
+      <a href={legalPaths[lang].privacy} class="hover:text-ink dark:hover:text-paper">{tr('footer.privacy')}</a>
+    </nav>
+  </div>
+</footer>
