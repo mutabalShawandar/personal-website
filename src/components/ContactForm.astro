@@ -45,9 +45,23 @@ const topics = ['project', 'web', 'oss', 'other'] as const;
     </label>
     <label class="block text-sm">
       <span class="opacity-90">{tr('form.topic')}</span>
-      <select name="topic" class={`${field} appearance-none`}>
-        {topics.map((k) => <option value={tr(`form.topic.${k}`)} class="text-ink">{tr(`form.topic.${k}`)}</option>)}
-      </select>
+      <span class="relative block">
+        <!-- The contact section is inverted (dark in light mode, light in dark mode), so the native
+             dropdown list gets explicit colours and a matching color-scheme instead of the browser default. -->
+        <select
+          name="topic"
+          class={`${field} appearance-none pr-10 cursor-pointer bg-ink text-paper dark:bg-paper dark:text-ink [color-scheme:dark] dark:[color-scheme:light]`}
+        >
+          {
+            topics.map((k) => (
+              <option value={tr(`form.topic.${k}`)} class="bg-ink text-paper dark:bg-paper dark:text-ink">
+                {tr(`form.topic.${k}`)}
+              </option>
+            ))
+          }
+        </select>
+        <svg class="pointer-events-none absolute right-3.5 top-1/2 mt-1 size-4 -translate-y-1/2 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </span>
     </label>
   </div>
   <label class="block text-sm">
