@@ -20,20 +20,20 @@ const clients: { name: string; url: string; logo?: string; tile?: boolean }[] = 
 const row = [...clients, ...clients, ...clients];
 ---
 
-<section aria-label={tr('clients.label')} class="border-t hairline py-10">
+<section aria-label={tr('clients.label')} class="border-t hairline py-14">
   <p class="label text-center px-5">{tr('clients.label')}</p>
-  <div class="marquee mt-7 overflow-hidden">
+  <div class="marquee mt-10 overflow-hidden">
     <div class="marquee-track flex w-max">
       {
         [0, 1].map((copy) => (
-          <ul class="flex shrink-0 items-center gap-12 pr-12" aria-hidden={copy === 1 ? 'true' : undefined}>
+          <ul class="flex shrink-0 items-center gap-16 pr-16 sm:gap-24 sm:pr-24" aria-hidden={copy === 1 ? 'true' : undefined}>
             {row.map((c, i) => (
               <li class="shrink-0" aria-hidden={i >= clients.length ? 'true' : undefined}>
                 <a href={c.url} tabindex={copy === 1 || i >= clients.length ? -1 : undefined} title={c.name} class="block grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition">
                   {c.logo ? (
-                    <img src={c.logo} alt={c.name} loading="lazy" class:list={['h-12 w-auto rounded-md', c.tile && 'bg-white ring-1 ring-neutral-200 dark:ring-0']} />
+                    <img src={c.logo} alt={c.name} loading="lazy" class:list={['h-16 sm:h-20 w-auto rounded-lg', c.tile && 'bg-white ring-1 ring-neutral-200 dark:ring-0']} />
                   ) : (
-                    <span class="flex h-12 items-center rounded-md bg-neutral-800 px-5 text-xl font-extrabold italic tracking-tight text-white">{c.name}</span>
+                    <span class="flex h-16 sm:h-20 items-center rounded-lg bg-neutral-800 px-6 text-2xl font-extrabold italic tracking-tight text-white">{c.name}</span>
                   )}
                 </a>
               </li>
@@ -50,7 +50,7 @@ const row = [...clients, ...clients, ...clients];
     mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   }
   .marquee-track {
-    animation: marquee 40s linear infinite;
+    animation: marquee 110s linear infinite;
   }
   .marquee:hover .marquee-track {
     animation-play-state: paused;
