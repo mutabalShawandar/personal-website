@@ -32,16 +32,16 @@ const items = de
     <div>
       <p class="label">{tr('now.kicker')}</p>
       <h2 class="mt-4 text-3xl font-semibold tracking-tight text-balance">{tr('now.title')}</h2>
-      <p class="mt-5 leading-relaxed text-neutral-600 dark:text-neutral-400">{tr('now.lead')}</p>
+      <p class="mt-5 leading-relaxed text-neutral-700 dark:text-neutral-300">{tr('now.lead')}</p>
       <a href={site.employer.aiUrl} class="mt-6 inline-block text-sm font-medium underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 hover:decoration-current">{tr('now.link')} ↗</a>
-      <p class="mt-10 text-sm leading-relaxed text-neutral-500">{tr('now.study')}</p>
+      <p class="mt-10 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{tr('now.study')}</p>
     </div>
     <ul class="divide-y hairline border-y hairline">
       {
         items.map(([title, text]) => (
           <li class="py-5 grid sm:grid-cols-[11rem_1fr] gap-1 sm:gap-6">
             <span class="font-medium">{title}</span>
-            <span class="text-neutral-600 dark:text-neutral-400 leading-relaxed">{text}</span>
+            <span class="text-neutral-700 dark:text-neutral-300 leading-relaxed">{text}</span>
           </li>
         ))
       }

@@ -15,6 +15,8 @@
 
 @layer base {
   html {
+    /* 17px base (default 16px): everything set in rem grows with it */
+    font-size: 106.25%;
     @apply bg-paper text-ink antialiased scroll-smooth;
     font-feature-settings: 'cv11', 'ss01';
   }
@@ -33,7 +35,7 @@
 }
 
 @utility label {
-  @apply font-mono text-xs uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400;
+  @apply font-mono text-xs uppercase tracking-[0.14em] text-neutral-600 dark:text-neutral-300;
 }
 
 @utility hairline {

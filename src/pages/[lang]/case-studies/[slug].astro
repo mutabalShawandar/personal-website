@@ -46,10 +46,10 @@ const schema = [
 
 <Base lang={lang} title={`${entry.data.title} · ${site.name}`} description={entry.data.summary} alternates={{ de: path('de'), en: path('en') }} type="article" schema={schema}>
   <article class="mx-auto max-w-3xl px-5 sm:px-8 pt-12 pb-20">
-    <a href={`/${lang}/#case-studies`} class="font-mono text-xs text-neutral-500 hover:text-ink dark:hover:text-paper">← {tr('case.back')}</a>
+    <a href={`/${lang}/#case-studies`} class="font-mono text-xs text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-paper">← {tr('case.back')}</a>
     <p class="label mt-10">{entry.data.kicker}</p>
     <h1 class="mt-4 text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-balance">{entry.data.title}</h1>
-    <p class="mt-6 text-lg leading-relaxed text-neutral-600 dark:text-neutral-400 text-pretty">{entry.data.summary}</p>
+    <p class="mt-6 text-lg leading-relaxed text-neutral-700 dark:text-neutral-300 text-pretty">{entry.data.summary}</p>
 
     <dl class="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-6 border-y hairline py-6 text-sm">
       <div><dt class="label">{tr('case.role')}</dt><dd class="mt-1.5">{entry.data.role}</dd></div>
@@ -69,7 +69,7 @@ const schema = [
           <div>
             <dt class="sr-only">{f.label}</dt>
             <dd class="text-3xl font-semibold tracking-tight">{f.value}</dd>
-            <dd class="text-sm text-neutral-500 mt-1">{f.label}</dd>
+            <dd class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{f.label}</dd>
           </div>
         ))
       }
@@ -91,7 +91,7 @@ const schema = [
 
     <aside class="mt-16 rounded-2xl bg-ink text-paper dark:bg-paper dark:text-ink p-8">
       <p class="text-xl font-semibold tracking-tight">{tr('case.cta')}</p>
-      <p class="mt-2 opacity-75">{tr('case.ctaText')}</p>
+      <p class="mt-2 opacity-90">{tr('case.ctaText')}</p>
       <a href={`mailto:${site.email}?subject=${encodeURIComponent(entry.data.title)}`} class="mt-5 inline-block font-medium underline underline-offset-4">{site.email}</a>
     </aside>
   </article>

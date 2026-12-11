@@ -37,7 +37,7 @@ const stack = [
         stack.map(([icon, name]) => (
           <li class="group flex flex-col items-center gap-2 text-center">
             <img src={`/stack/${icon}.svg`} alt="" width="44" height="44" loading="lazy" class="size-11 grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition" />
-            <span class="font-mono text-[11px] text-neutral-500 group-hover:text-ink dark:group-hover:text-paper transition-colors">{name}</span>
+            <span class="font-mono text-xs text-neutral-600 dark:text-neutral-400 group-hover:text-ink dark:group-hover:text-paper transition-colors">{name}</span>
           </li>
         ))
       }

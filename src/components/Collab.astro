@@ -34,18 +34,18 @@ const projects = [
   <div class="mx-auto max-w-5xl px-5 sm:px-8 py-20">
     <p class="label">{tr('collab.kicker')}</p>
     <h2 class="mt-4 text-3xl font-semibold tracking-tight">{tr('collab.title')}</h2>
-    <p class="mt-4 max-w-2xl text-neutral-600 dark:text-neutral-400 leading-relaxed">{tr('collab.lead')}</p>
+    <p class="mt-4 max-w-2xl text-neutral-700 dark:text-neutral-300 leading-relaxed">{tr('collab.lead')}</p>
     <div class="mt-12 grid md:grid-cols-2 gap-5">
       {
         projects.map((p) => (
           <article class="rounded-2xl border hairline p-7 flex flex-col">
             <div class="flex items-center justify-between gap-4">
               <h3 class="text-xl font-semibold tracking-tight">{p.name}</h3>
-              <span class="font-mono text-[11px] uppercase tracking-widest rounded-full border border-dashed border-neutral-400 dark:border-neutral-600 px-2.5 py-0.5 text-neutral-600 dark:text-neutral-400">
+              <span class="font-mono text-xs uppercase tracking-widest rounded-full border border-dashed border-neutral-400 dark:border-neutral-600 px-2.5 py-0.5 text-neutral-700 dark:text-neutral-300">
                 {p.status}
               </span>
             </div>
-            <p class="mt-4 leading-relaxed text-neutral-600 dark:text-neutral-400 text-pretty">{p.text}</p>
+            <p class="mt-4 leading-relaxed text-neutral-700 dark:text-neutral-300 text-pretty">{p.text}</p>
             <ul class="mt-5 flex flex-wrap gap-2">
               {p.stack.map((s) => (
                 <li class="font-mono text-xs rounded bg-neutral-100 dark:bg-neutral-900 px-2 py-1">{s}</li>

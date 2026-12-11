@@ -30,28 +30,28 @@ const topics = ['project', 'web', 'oss', 'other'] as const;
 >
   <div class="grid sm:grid-cols-2 gap-5">
     <label class="block text-sm">
-      <span class="opacity-75">{tr('form.name')}</span>
+      <span class="opacity-90">{tr('form.name')}</span>
       <input name="name" type="text" autocomplete="name" required maxlength="120" class={field} />
     </label>
     <label class="block text-sm">
-      <span class="opacity-75">{tr('form.email')}</span>
+      <span class="opacity-90">{tr('form.email')}</span>
       <input name="email" type="email" autocomplete="email" required maxlength="200" class={field} />
     </label>
   </div>
   <div class="grid sm:grid-cols-2 gap-5">
     <label class="block text-sm">
-      <span class="opacity-75">{tr('form.company')}</span>
+      <span class="opacity-90">{tr('form.company')}</span>
       <input name="company" type="text" autocomplete="organization" maxlength="160" class={field} />
     </label>
     <label class="block text-sm">
-      <span class="opacity-75">{tr('form.topic')}</span>
+      <span class="opacity-90">{tr('form.topic')}</span>
       <select name="topic" class={`${field} appearance-none`}>
         {topics.map((k) => <option value={tr(`form.topic.${k}`)} class="text-ink">{tr(`form.topic.${k}`)}</option>)}
       </select>
     </label>
   </div>
   <label class="block text-sm">
-    <span class="opacity-75">{tr('form.message')}</span>
+    <span class="opacity-90">{tr('form.message')}</span>
     <textarea name="message" rows="5" required minlength="10" maxlength="5000" class={`${field} resize-y`}></textarea>
   </label>
 
@@ -60,7 +60,7 @@ const topics = ['project', 'web', 'oss', 'other'] as const;
     <label>Website <input name="botcheck" type="text" tabindex="-1" autocomplete="off" /></label>
   </div>
 
-  <label class="flex gap-3 items-start text-sm opacity-80">
+  <label class="flex gap-3 items-start text-sm opacity-90">
     <input name="consent" type="checkbox" required class="mt-0.5 size-4 shrink-0 accent-current" />
     <span>{tr('form.consent')} <a href={legalPaths[lang].privacy} class="underline underline-offset-4">{tr('form.consentLink')}</a>.</span>
   </label>
