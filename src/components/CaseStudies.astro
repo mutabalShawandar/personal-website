@@ -14,11 +14,15 @@ const cases = (await getCollection('caseStudies', (c) => c.data.lang === lang)).
   <div class="mx-auto max-w-5xl px-5 sm:px-8 py-20">
     <p class="label">{tr('cases.kicker')}</p>
     <h2 class="mt-4 text-3xl font-semibold tracking-tight">{tr('cases.title')}</h2>
-    <ol class="mt-12 divide-y hairline border-y hairline">
+    <!-- phone: tappable cards with a clear button; desktop: divided list with the link on the right -->
+    <ol class="mt-10 md:mt-12 grid gap-4 md:gap-0 md:divide-y md:hairline md:border-y">
       {
         cases.map((c, i) => (
           <li>
-            <a href={`/${lang}/case-studies/${c.data.key}/`} class="group grid md:grid-cols-[3rem_1fr_auto] gap-x-6 gap-y-3 py-9">
+            <a
+              href={`/${lang}/case-studies/${c.data.key}/`}
+              class="group grid md:grid-cols-[3rem_1fr_auto] gap-x-6 gap-y-3 rounded-2xl border hairline p-6 shadow-sm active:scale-[0.99] active:bg-neutral-100 dark:active:bg-neutral-900 transition md:rounded-none md:border-0 md:p-0 md:py-9 md:shadow-none md:active:scale-100 md:active:bg-transparent"
+            >
               <span class="font-mono text-sm text-neutral-500 dark:text-neutral-400">0{i + 1}</span>
               <div>
                 <p class="label">{c.data.kicker}</p>
@@ -33,8 +37,11 @@ const cases = (await getCollection('caseStudies', (c) => c.data.lang === lang)).
                     </div>
                   ))}
                 </dl>
+                <span class="mt-7 inline-flex items-center gap-2 rounded-full bg-ink text-paper dark:bg-paper dark:text-ink px-5 py-2.5 text-sm font-medium md:hidden">
+                  {tr('cases.read')} <span aria-hidden="true">→</span>
+                </span>
               </div>
-              <span class="hidden md:block self-start font-mono text-xs text-neutral-600 dark:text-neutral-400 group-hover:text-ink dark:group-hover:text-paper transition-colors pt-1">
+              <span class="hidden md:inline-flex self-start items-center whitespace-nowrap rounded-full border hairline px-4 py-2 font-mono text-xs group-hover:bg-ink group-hover:text-paper dark:group-hover:bg-paper dark:group-hover:text-ink group-hover:border-transparent transition-colors">
                 {tr('cases.read')} →
               </span>
             </a>
