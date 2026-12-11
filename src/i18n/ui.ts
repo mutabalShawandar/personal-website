@@ -4,15 +4,15 @@ export const langs = Object.keys(languages) as Lang[];
 
 export const ui = {
   de: {
-    'meta.title': 'Omar Trabulsi · Software Engineer für KI- und LLM-Anwendungen',
+    'meta.title': 'Omar Trabulsi – AI Engineer & Full-Stack Developer in Essen',
     'meta.description':
-      'Software Engineer für KI- und LLM-Anwendungen: RAG-Systeme, Evaluation und Full-Stack-Entwicklung. Daten bleiben in der EU.',
+      'AI Engineer und Full-Stack Developer aus Essen (Ruhrgebiet): RAG-Systeme, KI-Chatbots, Agenten und Web-Anwendungen – DSGVO-konform, mit Modellen und Daten in der EU.',
     'nav.cases': 'Case Studies',
     'nav.collab': 'Open Source',
     'nav.now': 'Aktuell',
     'nav.contact': 'Kontakt',
     'nav.theme': 'Farbschema wechseln',
-    'hero.kicker': 'Software Engineer · KI & LLM',
+    'hero.kicker': 'AI Engineer & Full-Stack Developer',
     'hero.title': 'Ich baue KI-Anwendungen, denen Unternehmen ihre Daten anvertrauen können.',
     'hero.lead':
       'RAG-Systeme, Chatbots und Agenten – mit nachvollziehbaren Quellen, gemessener Qualität und Hosting in der EU. Dazu Web-Anwendungen vom Datenmodell bis zum Deployment.',
@@ -72,15 +72,15 @@ export const ui = {
     'case.ctaText': 'Ich erzähle gern mehr über den Aufbau – oder wie er bei Ihnen aussehen könnte.',
   },
   en: {
-    'meta.title': 'Omar Trabulsi · Software engineer for AI & LLM applications',
+    'meta.title': 'Omar Trabulsi – AI Engineer & Full-Stack Developer, Germany',
     'meta.description':
-      'Software engineer building AI & LLM applications: RAG systems, evaluation and full-stack development. Data stays in the EU.',
+      'AI engineer and full-stack developer based in Essen, Germany: RAG systems, AI chatbots, agents and web applications – GDPR-compliant, with models and data in the EU.',
     'nav.cases': 'Case studies',
     'nav.collab': 'Open source',
     'nav.now': 'Now',
     'nav.contact': 'Contact',
     'nav.theme': 'Toggle colour scheme',
-    'hero.kicker': 'Software engineer · AI & LLM',
+    'hero.kicker': 'AI engineer & full-stack developer',
     'hero.title': 'I build AI applications companies can trust with their data.',
     'hero.lead':
       'RAG systems, chatbots and agents – with traceable sources, measured quality and EU hosting. Plus web applications, from data model to deployment.',

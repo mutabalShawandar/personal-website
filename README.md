@@ -19,5 +19,8 @@ npm run build    # output in dist/
 | "Now at Black on White" | `src/components/Now.astro` |
 | Photos | `src/assets/` |
 | Domain | `astro.config.mjs` (`site`) and `public/robots.txt` |
+| Page titles & descriptions (SEO) | `src/i18n/ui.ts` (`meta.*`), case studies: their frontmatter |
+| Social preview image | `npm run og` → `public/og/{de,en}.png` (re-run after changing avatar/role) |
+| Language redirect at `/` | `vercel.json` |
 
 Plan and open items: `PLAN.md`.

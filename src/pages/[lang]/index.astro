@@ -13,9 +13,20 @@ export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
+const url = new URL(`/${lang}/`, Astro.site).href;
+const schema = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${url}#page`,
+    url,
+    inLanguage: lang,
+    isPartOf: { '@id': new URL('/#website', Astro.site).href },
+    mainEntity: { '@id': new URL('/#person', Astro.site).href },
+  },
+];
 ---
 
-<Base lang={lang} alternates={{ de: '/de/', en: '/en/' }}>
+<Base lang={lang} alternates={{ de: '/de/', en: '/en/' }} type="profile" schema={schema}>
   <Hero lang={lang} />
   <ClientMarquee lang={lang} />
   <CaseStudies lang={lang} />

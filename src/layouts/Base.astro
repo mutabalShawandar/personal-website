@@ -14,26 +14,54 @@ interface Props {
   /** path of this page in each language, e.g. { de: '/de/', en: '/en/' } */
   alternates: Record<Lang, string>;
   noindex?: boolean;
+  /** 'profile' for the homepage, 'article' for case studies */
+  type?: 'website' | 'profile' | 'article';
+  /** extra schema.org nodes for this page (added to the @graph) */
+  schema?: Record<string, unknown>[];
 }
 
-const { lang, alternates, noindex = false } = Astro.props;
+const { lang, alternates, noindex = false, type = 'website', schema = [] } = Astro.props;
 const tr = t(lang);
 const title = Astro.props.title ?? tr('meta.title');
 const description = Astro.props.description ?? tr('meta.description');
 const canonical = new URL(alternates[lang], Astro.site);
-const og = await getImage({ src: avatar, width: 460, format: 'jpg' });
-const ogUrl = new URL(og.src, Astro.site);
+const ogImage = new URL(`/og/${lang}.png`, Astro.site);
+const photo = await getImage({ src: avatar, width: 460, format: 'jpg' });
+const home = new URL(`/${lang}/`, Astro.site).href;
+const personId = new URL('/#person', Astro.site).href;
+const websiteId = new URL('/#website', Astro.site).href;
 
-const person = {
+const graph = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  jobTitle: 'AI Engineer / Full-Stack Developer',
-  url: new URL(`/${lang}/`, Astro.site).href,
-  image: ogUrl.href,
-  worksFor: { '@type': 'Organization', name: site.employer.name, url: site.employer.url },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universität Duisburg-Essen' },
-  sameAs: [site.github, site.linkedin, site.huggingface].filter(Boolean),
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.name,
+      jobTitle: 'AI Engineer & Full-Stack Developer',
+      description,
+      url: home,
+      image: new URL(photo.src, Astro.site).href,
+      address: { '@type': 'PostalAddress', addressLocality: 'Essen', addressRegion: 'NRW', addressCountry: 'DE' },
+      worksFor: { '@type': 'Organization', name: site.employer.name, url: site.employer.url },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universität Duisburg-Essen', url: 'https://www.uni-due.de/' },
+      knowsAbout: [
+        'Artificial Intelligence', 'Large Language Models', 'Retrieval-Augmented Generation', 'AI Agents', 'LLM Evaluation',
+        'Machine Learning', 'PyTorch', 'LangChain', 'Full-Stack Development', 'Python', 'TypeScript', 'Next.js', 'FastAPI', 'PostgreSQL', 'GDPR',
+      ],
+      knowsLanguage: ['de', 'en'],
+      sameAs: [site.github, site.linkedin, site.huggingface].filter(Boolean),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: new URL('/', Astro.site).href,
+      name: site.name,
+      inLanguage: ['de-DE', 'en'],
+      publisher: { '@id': personId },
+    },
+    ...schema,
+  ],
 };
 ---
 
@@ -46,17 +74,26 @@ const person = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {Object.entries(alternates).map(([l, p]) => <link rel="alternate" hreflang={l} href={new URL(p, Astro.site)} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(alternates.de, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} – AI Engineer & Full-Stack Developer`} />
     <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
-    <meta name="twitter:card" content="summary" />
-    {noindex && <meta name="robots" content="noindex" />}
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <meta property="og:locale:alternate" content={lang === 'de' ? 'en_US' : 'de_DE'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
     <script is:inline>
       (() => {
         const s = localStorage.getItem('theme');
