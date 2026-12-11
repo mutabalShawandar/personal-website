@@ -1,4 +1,4 @@
-# omartrabulsi.de — personal website
+# omartra.de — personal website
 
 Astro + Tailwind, static, German (`/de/`) and English (`/en/`).
 

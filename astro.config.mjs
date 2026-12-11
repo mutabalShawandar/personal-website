@@ -3,9 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// TODO: set the real domain once registered
 export default defineConfig({
-  site: 'https://omartrabulsi.de',
+  site: 'https://omartra.de',
   trailingSlash: 'ignore',
   i18n: {
     defaultLocale: 'de',

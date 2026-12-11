@@ -1,7 +1,7 @@
 // Personal data in one place. Every TODO here is shown on the site until filled in.
 export const site = {
   name: 'Omar Trabulsi',
-  email: 'omar.github999@gmail.com', // TODO: domain email, e.g. kontakt@omartrabulsi.de
+  email: 'omar.github999@gmail.com', // TODO: domain email, e.g. kontakt@omartra.de
   github: 'https://github.com/mutabalShawandar',
   linkedin: '', // TODO: LinkedIn URL (link is hidden while empty)
   huggingface: 'https://huggingface.co/omartra999',
