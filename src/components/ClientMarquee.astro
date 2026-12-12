@@ -52,8 +52,11 @@ const row = [...clients, ...clients, ...clients];
   .marquee-track {
     animation: marquee 110s linear infinite;
   }
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
+  /* Pause on hover only with a real pointer: on touch screens a tap leaves :hover stuck and the row would stay paused. */
+  @media (hover: hover) and (pointer: fine) {
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
   }
   @keyframes marquee {
     to {
