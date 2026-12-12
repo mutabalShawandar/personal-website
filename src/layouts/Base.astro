@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Consent from '../components/Consent.astro';
 import { getImage } from 'astro:assets';
 import avatar from '../assets/avatar.jpg';
 import { site } from '../i18n/site';
@@ -114,5 +115,6 @@ const graph = {
       <slot />
     </main>
     <Footer lang={lang} />
+    <Consent lang={lang} />
   </body>
 </html>

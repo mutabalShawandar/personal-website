@@ -1,0 +1,90 @@
+---
+import Analytics from '@vercel/analytics/astro';
+import { t, legalPaths, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+---
+
+<!--
+  Vercel Web Analytics runs only after opt-in. The component sits inside an inert <template>;
+  its custom element (which injects the script and sends the pageview) is only created once
+  the template is cloned into the page, i.e. after the visitor clicked "Allow".
+-->
+<template id="analytics-tpl"><Analytics /></template>
+
+<div
+  id="consent"
+  role="dialog"
+  aria-live="polite"
+  aria-label={tr('footer.consent')}
+  hidden
+  class="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-sm z-40 rounded-2xl border border-current/15 bg-paper/95 dark:bg-ink/95 backdrop-blur p-5 shadow-lg text-sm"
+>
+  <p class="text-neutral-700 dark:text-neutral-300">
+    {tr('consent.text')}
+    <a href={legalPaths[lang].privacy} class="underline underline-offset-2 hover:text-ink dark:hover:text-paper">{tr('consent.more')}</a>
+  </p>
+  <div class="mt-4 flex gap-2">
+    <button
+      type="button"
+      data-consent="granted"
+      class="rounded-full bg-ink text-paper dark:bg-paper dark:text-ink px-4 py-2 font-medium hover:opacity-85 transition-opacity"
+      >{tr('consent.accept')}</button
+    >
+    <button
+      type="button"
+      data-consent="denied"
+      class="rounded-full border border-current/25 px-4 py-2 font-medium hover:border-current/60 transition-colors"
+      >{tr('consent.decline')}</button
+    >
+  </div>
+</div>
+
+<script>
+  const KEY = 'analytics-consent';
+  const banner = document.getElementById('consent') as HTMLElement;
+  const tpl = document.getElementById('analytics-tpl') as HTMLTemplateElement;
+  let loaded = false;
+
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+    document.body.append(tpl.content.cloneNode(true));
+  };
+
+  const read = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+
+  const state = read();
+  if (state === 'granted') load();
+  else if (state !== 'denied') banner.hidden = false;
+
+  banner.addEventListener('click', (e) => {
+    const choice = (e.target as HTMLElement).closest<HTMLElement>('[data-consent]')?.dataset.consent;
+    if (!choice) return;
+    try {
+      localStorage.setItem(KEY, choice);
+    } catch {}
+    banner.hidden = true;
+    if (choice === 'granted') load();
+    // withdrawing consent after the script was loaded: reload so it is gone from this page too
+    else if (loaded) location.reload();
+  });
+
+  // footer link "Privacy settings" reopens the banner
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('[data-open-consent]')) return;
+    e.preventDefault();
+    banner.hidden = false;
+    banner.querySelector('button')?.focus();
+  });
+</script>

@@ -60,10 +60,25 @@ const CF = { ...site.contactForm, endpoint: site.contactForm.accessKey ? site.co
             Browser), um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Anbieter: {site.hosting}. Dabei können Daten in die USA übermittelt werden; der Anbieter
             stützt dies auf das EU-US Data Privacy Framework bzw. die Standardvertragsklauseln der EU-Kommission.
           </p>
-          <h2>Keine Cookies, kein Tracking</h2>
+          <h2>Cookies und lokaler Speicher</h2>
           <p>
-            Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriftarten werden lokal ausgeliefert. Ihre Wahl
-            zwischen hellem und dunklem Design wird ausschließlich im lokalen Speicher Ihres Browsers abgelegt und nicht übertragen.
+            Diese Website setzt keine Cookies. Schriftarten werden lokal ausgeliefert. Im lokalen Speicher Ihres Browsers werden nur Ihre Wahl
+            zwischen hellem und dunklem Design sowie Ihre Entscheidung zur Reichweitenmessung (siehe unten) abgelegt; diese Angaben werden nicht
+            übertragen.
+          </p>
+          <h2>Reichweitenmessung mit Vercel Web Analytics</h2>
+          <p>
+            Nur wenn Sie im Hinweis-Banner zustimmen, nutze ich Vercel Web Analytics, um zu sehen, welche Seiten wie oft aufgerufen werden. Dabei
+            werden die aufgerufene Seite, die verweisende Seite (Referrer), Zeitpunkt, Browser, Betriebssystem, Gerätetyp und das aus der
+            IP-Adresse abgeleitete Land verarbeitet. Es werden keine Cookies gesetzt und keine Profile über mehrere Websites gebildet. Um
+            Besuche zu zählen, bildet Vercel aus Merkmalen der Anfrage einen anonymisierten Hash, der nach 24 Stunden verworfen wird; die
+            IP-Adresse wird nicht gespeichert.
+          </p>
+          <p>
+            Anbieter: {site.hosting}. Dabei können Daten in die USA übermittelt werden; Vercel stützt dies auf das EU-US Data Privacy Framework
+            bzw. die Standardvertragsklauseln der EU-Kommission. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1
+            TDDDG). Sie können sie jederzeit über den Link „Datenschutz-Einstellungen“ im Seitenfuß widerrufen; die Rechtmäßigkeit der bis
+            dahin erfolgten Verarbeitung bleibt unberührt.
           </p>
           <h2>Kontaktformular und E-Mail</h2>
           <p>
@@ -105,10 +120,22 @@ const CF = { ...site.contactForm, endpoint: site.contactForm.accessKey ? site.co
             deliver the site and protect it from abuse. Legal basis: Art. 6(1)(f) GDPR. Provider: {site.hosting}. Data may be transferred to the USA; the provider relies on the EU-US Data
             Privacy Framework or the European Commission’s standard contractual clauses.
           </p>
-          <h2>No cookies, no tracking</h2>
+          <h2>Cookies and local storage</h2>
           <p>
-            This site sets no cookies and uses no analytics or tracking services. Fonts are served locally. Your light/dark theme choice is stored
-            only in your browser’s local storage and is never transmitted.
+            This site sets no cookies. Fonts are served locally. Only your light/dark theme choice and your analytics decision (see below) are
+            stored in your browser’s local storage; they are never transmitted.
+          </p>
+          <h2>Audience measurement with Vercel Web Analytics</h2>
+          <p>
+            Only if you agree in the notice banner, I use Vercel Web Analytics to see which pages are visited and how often. This processes the
+            page visited, the referring page, time, browser, operating system, device type and the country derived from your IP address. No
+            cookies are set and no cross-site profiles are built. To count visits, Vercel derives an anonymised hash from request data that is
+            discarded after 24 hours; your IP address is not stored.
+          </p>
+          <p>
+            Provider: {site.hosting}. Data may be transferred to the USA; Vercel relies on the EU-US Data Privacy Framework or the European
+            Commission’s standard contractual clauses. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG). You can withdraw it at
+            any time via the “Privacy settings” link in the footer; this does not affect the lawfulness of processing carried out before.
           </p>
           <h2>Contact form and email</h2>
           <p>
